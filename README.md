@@ -13,7 +13,7 @@
 | **基础系统** | PixelOS GSI — Android 16 (`BP4A.251205.006`) |
 | **适配与打包设备** | `beryl` (`24094RAD4C`) |
 | **分区格式** | System-as-Root (`ext4` 原始镜像，Volume Name `/`，已移除 `shared_blocks`，支持读写挂载) |
-| **解压后镜像大小** | 约 `5.5 GB`（预留 ~34.5 MB 空闲空间与 6151 个空闲 inode） |
+| **解压后镜像大小** | 约 `5.5 GB`（预留 ~33 MB 空闲空间与 6143 个空闲 inode） |
 | **发布格式** | `zstd` 压缩 + `1800 MB` 分卷（适应 GitHub Releases 单文件 2 GB 限制） |
 | **制作与署名** | **GCAlphaMC** & **Antigravity** |
 
@@ -29,11 +29,13 @@
 - **`codex_google_system_app`（Google App）**：`+334 MB`
   - 包含 `GoogleQuickSearchBox`
 - **内置 RRO 适配与界面修复模块**：`~30 MB`
-  - `pixelos_zhcn_rro`（系统中文翻译增强 RRO）
+  - `pixelos_zhcn_rro`（系统中文翻译增强 RRO，v1.0.2）
   - `cn_carrier_ims_rro`（国内运营商 IMS 配置 RRO）
   - `gsi_adapter_rro`（GSI 适配 RRO）
   - `beryl_lock_icon_pixel_pitch`（锁屏图标像素间距适配）
   - `small_clock_layout_fix`（锁屏小时间布局修复）
+  - `suw_back_fix_rro`（修复 `glif_expressive` 设置向导中 Pixel 启动器 Taskbar 返回键错位至右下角偏上的问题）
+  - `hotword_enrollment_riscv`（MediaTek VoW 硬件语音唤醒 `HotwordEnrollmentOKGoogleRISCV` / `XGoogleRISCV` 及依赖）
   - `WorkSettingPro`
 
 打包过程基于底层 `/dev/block/mapper/system_a` 克隆并同步 5 个生效的 overlay 目录，完整保留 `/` 根目录结构、符号链接、挂载点权限及所有文件的精确 SELinux Context，未混入运行时 `tmpfs` 覆盖项，并通过 `e2fsck` 完整性校验。
